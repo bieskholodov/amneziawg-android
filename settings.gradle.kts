@@ -21,7 +21,7 @@ plugins {
     id("com.android.settings") version "8.13.0"
 }
 
-rootProject.name = "amneziawg-android"
+rootProject.name = "AmneziaWG Android"
 
 include(":tunnel")
 include(":ui")
