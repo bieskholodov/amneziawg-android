@@ -43,6 +43,10 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.net.HttpURLConnection
+import java.net.URL
 import org.amnezia.awg.util.QuantityFormatter
 
 /**
@@ -158,6 +162,7 @@ class TunnelListFragment : BaseFragment() {
         dashboardJob = viewLifecycleOwner.lifecycleScope.launch {
             var lastRx = 0L
             var lastTx = 0L
+            var lastIpCheck = 0L
             while (isActive) {
                 val currentBinding = binding ?: break
                 try {
@@ -180,6 +185,17 @@ class TunnelListFragment : BaseFragment() {
                     currentBinding.dashboardDownloadSpeed.text = "↓ " + QuantityFormatter.formatBytes(rxRate) + "/с"
                     currentBinding.dashboardUploadSpeed.text = "↑ " + QuantityFormatter.formatBytes(txRate) + "/с"
                     currentBinding.dashboardTrafficGraph.addTotals(totalRx, totalTx)
+                    val now = android.os.SystemClock.elapsedRealtime()
+                    if (lastIpCheck == 0L || now - lastIpCheck >= 30_000L) {
+                        lastIpCheck = now
+                        currentBinding.dashboardPublicIpv4.text = "Проверка…"
+                        currentBinding.dashboardPublicIpv6.text = "Проверка…"
+                        val publicIps = withContext(Dispatchers.IO) {
+                            Pair(fetchPublicIp("https://api.ipify.org"), fetchPublicIp("https://api6.ipify.org"))
+                        }
+                        currentBinding.dashboardPublicIpv4.text = publicIps.first ?: "Недоступен"
+                        currentBinding.dashboardPublicIpv6.text = publicIps.second ?: "Нет IPv6-доступа"
+                    }
                     currentBinding.dashboardConnectionStatus.text = if (activeNames.isEmpty()) {
                         "Нет активного VPN-подключения"
                     } else {
@@ -193,6 +209,27 @@ class TunnelListFragment : BaseFragment() {
                 }
                 delay(1000)
             }
+        }
+    }
+
+
+    private fun fetchPublicIp(endpoint: String): String? {
+        var connection: HttpURLConnection? = null
+        return try {
+            connection = (URL(endpoint).openConnection() as HttpURLConnection).apply {
+                requestMethod = "GET"
+                connectTimeout = 4000
+                readTimeout = 4000
+                setRequestProperty("Accept", "text/plain")
+            }
+            if (connection.responseCode != HttpURLConnection.HTTP_OK) return null
+            val address = connection.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }.trim()
+            if (address.isBlank() || address.any { it.isWhitespace() }) null else address
+        } catch (e: Exception) {
+            Log.d(TAG, "Public IP lookup failed for $endpoint", e)
+            null
+        } finally {
+            connection?.disconnect()
         }
     }
 
