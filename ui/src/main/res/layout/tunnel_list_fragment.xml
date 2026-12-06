@@ -118,13 +118,6 @@
                             tools:text="Мой VPN" />
                     </LinearLayout>
 
-                    <org.amnezia.awg.widget.ToggleSwitch
-                        android:id="@+id/dashboard_tunnel_switch"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:enabled="@{headerTunnel != null}"
-                        app:checked="@{headerTunnel != null &amp;&amp; headerTunnel.state == State.UP}"
-                        app:onBeforeCheckedChanged="@{fragment::setTunnelState}" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -344,7 +337,7 @@
                 android:clipToPadding="false"
                 android:nextFocusDown="@id/create_fab"
                 android:nextFocusForward="@id/create_fab"
-                android:paddingBottom="@{@dimen/design_fab_size_normal * 1.1f}"
+                android:paddingBottom="104dp"
                 android:visibility="@{tunnels.size() > 0 ? android.view.View.VISIBLE : android.view.View.GONE}"
                 app:configurationHandler="@{rowConfigurationHandler}"
                 app:items="@{tunnels}"
