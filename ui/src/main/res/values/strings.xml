@@ -93,9 +93,9 @@
     <string name="create_activity_title">Create AmneziaWG Tunnel</string>
     <string name="create_bin_dir_error">Cannot create local binary directory</string>
     <string name="create_downloads_file_error">Cannot create file in downloads directory</string>
-    <string name="create_empty">Create from scratch</string>
-    <string name="create_from_file">Import from file or archive</string>
-    <string name="create_from_qr_code">Scan from QR code</string>
+    <string name="create_empty">Enter configuration manually</string>
+    <string name="create_from_file">Load configuration file</string>
+    <string name="create_from_qr_code">Scan QR code</string>
     <string name="create_output_dir_error">Cannot create output directory</string>
     <string name="create_temp_dir_error">Cannot create local temporary directory</string>
     <string name="create_tunnel">Create Tunnel</string>
@@ -272,4 +272,10 @@
     <string name="import_disclaimer">Ensure that you obtained the configuration file from a trusted source.\n\nOfficial Amnezia services are available only at <a href="https://amnezia.org">amnezia.org</a>\n</string>
     <string name="tunnel_status_connected">Connected</string>
     <string name="tunnel_status_connecting">Connecting…</string>
+    <string name="traffic_title">Traffic activity</string>
+    <string name="traffic_download_total">↓ Downloaded: %s</string>
+    <string name="traffic_upload_total">↑ Uploaded: %s</string>
+    <string name="traffic_download_initial">↓ Downloaded: 0 B</string>
+    <string name="traffic_upload_initial">↑ Uploaded: 0 B</string>
+    <string name="traffic_graph_description">Live download and upload activity graph</string>
 </resources>
