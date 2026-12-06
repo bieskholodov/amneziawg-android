@@ -41,6 +41,9 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import org.amnezia.awg.util.QuantityFormatter
 
 /**
  * Fragment containing a list of known AmneziaWG tunnels. It allows creating and deleting tunnels.
@@ -50,6 +53,7 @@ class TunnelListFragment : BaseFragment() {
     private var actionMode: ActionMode? = null
     private var backPressedCallback: OnBackPressedCallback? = null
     private var binding: TunnelListFragmentBinding? = null
+    private var dashboardJob: kotlinx.coroutines.Job? = null
     private val tunnelFileImportResultLauncher = registerForActivityResult(ActivityResultContracts.GetContent()) { data ->
         if (data == null) return@registerForActivityResult
         val activity = activity ?: return@registerForActivityResult
@@ -132,8 +136,64 @@ class TunnelListFragment : BaseFragment() {
     }
 
     override fun onDestroyView() {
+        dashboardJob?.cancel()
+        dashboardJob = null
         binding = null
         super.onDestroyView()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        startDashboardUpdates()
+    }
+
+    override fun onStop() {
+        dashboardJob?.cancel()
+        dashboardJob = null
+        super.onStop()
+    }
+
+    private fun startDashboardUpdates() {
+        if (dashboardJob?.isActive == true) return
+        dashboardJob = viewLifecycleOwner.lifecycleScope.launch {
+            var lastRx = 0L
+            var lastTx = 0L
+            while (isActive) {
+                val currentBinding = binding ?: break
+                try {
+                    val tunnels = Application.getTunnelManager().getTunnels()
+                    var totalRx = 0L
+                    var totalTx = 0L
+                    val activeNames = ArrayList<String>()
+                    for (tunnel in tunnels) {
+                        if (tunnel.state == org.amnezia.awg.backend.Tunnel.State.UP) {
+                            activeNames.add(tunnel.name)
+                            val stats = tunnel.getStatisticsAsync()
+                            totalRx += stats.totalRx()
+                            totalTx += stats.totalTx()
+                        }
+                    }
+                    currentBinding.dashboardDownloadTotal.text = QuantityFormatter.formatBytes(totalRx)
+                    currentBinding.dashboardUploadTotal.text = QuantityFormatter.formatBytes(totalTx)
+                    val rxRate = if (totalRx >= lastRx) totalRx - lastRx else 0L
+                    val txRate = if (totalTx >= lastTx) totalTx - lastTx else 0L
+                    currentBinding.dashboardDownloadSpeed.text = "↓ " + QuantityFormatter.formatBytes(rxRate) + "/с"
+                    currentBinding.dashboardUploadSpeed.text = "↑ " + QuantityFormatter.formatBytes(txRate) + "/с"
+                    currentBinding.dashboardTrafficGraph.addTotals(totalRx, totalTx)
+                    currentBinding.dashboardConnectionStatus.text = if (activeNames.isEmpty()) {
+                        "Нет активного VPN-подключения"
+                    } else {
+                        "Активно: " + activeNames.joinToString(", ")
+                    }
+                    lastRx = totalRx
+                    lastTx = totalTx
+                } catch (e: Exception) {
+                    Log.w(TAG, "Unable to refresh dashboard traffic statistics", e)
+                    currentBinding.dashboardConnectionStatus.text = "Статистика временно недоступна"
+                }
+                delay(1000)
+            }
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
