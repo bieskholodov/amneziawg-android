@@ -44,9 +44,9 @@ For a release build, run `./gradlew assembleRelease`. Distribution-quality relea
 
 ## IPv4, IPv6, and Kill Switch
 
-IPv4 and IPv6 behavior depends on the imported profile (especially `AllowedIPs`), Android routing, and whether the VPN server has working IPv6 connectivity.
+**Kill Switch is opt-in and disabled by default.** The app must not silently turn on Android lockdown settings. To enable leak protection, open Android **Settings → Network & Internet → VPN → AmneziaWG Android** and enable **Always-on VPN** and, if available, **Block connections without VPN**. The exact menu names vary by Android vendor and version. These are Android system controls, not a custom firewall implemented by this project; the user must enable them explicitly in Android settings.
 
-For leak protection, open Android **Settings → Network & Internet → VPN → AmneziaWG Android** and enable **Always-on VPN** and, if available, **Block connections without VPN**. The exact menu names vary by Android vendor and version. These are Android system controls, not a custom firewall implemented by this project. Test them on your device before relying on them; emergency access to local networks or captive portals may be affected.
+IPv4 and IPv6 behavior depends on the imported profile (especially `AllowedIPs`), Android routing, and whether the VPN server has working IPv6 connectivity. Test lockdown on your device before relying on it; emergency access to local networks or captive portals may be affected.
 
 A VPN app cannot guarantee that every device manufacturer implements lockdown behavior identically. Verify that traffic stops when the tunnel is disconnected and that both IPv4 and IPv6 are handled as expected.
 
