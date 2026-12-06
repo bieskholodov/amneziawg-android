@@ -23,6 +23,7 @@ import org.amnezia.awg.model.ObservableTunnel
 import org.amnezia.awg.util.QuantityFormatter
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import org.amnezia.awg.widget.TrafficGraphView
 
 /**
  * Fragment that shows details about a specific tunnel.
@@ -110,11 +111,17 @@ class TunnelDetailFragment : BaseFragment(), MenuProvider {
         lastState = state
         try {
             val statistics = tunnel.getStatisticsAsync()
+            var totalRx = 0L
+            var totalTx = 0L
             for (i in 0 until binding.peersLayout.childCount) {
                 val peer: TunnelDetailPeerBinding = DataBindingUtil.getBinding(binding.peersLayout.getChildAt(i))
                     ?: continue
                 val publicKey = peer.item!!.publicKey
                 val peerStats = statistics.peer(publicKey)
+                if (peerStats != null) {
+                    totalRx += peerStats.rxBytes
+                    totalTx += peerStats.txBytes
+                }
                 if (peerStats == null || (peerStats.rxBytes == 0L && peerStats.txBytes == 0L)) {
                     peer.transferLabel.visibility = View.GONE
                     peer.transferText.visibility = View.GONE
@@ -136,6 +143,11 @@ class TunnelDetailFragment : BaseFragment(), MenuProvider {
                     peer.latestHandshakeText.visibility = View.VISIBLE
                 }
             }
+            binding.root.findViewById<android.widget.TextView>(R.id.traffic_download_total)?.text =
+                getString(R.string.traffic_download_total, QuantityFormatter.formatBytes(totalRx))
+            binding.root.findViewById<android.widget.TextView>(R.id.traffic_upload_total)?.text =
+                getString(R.string.traffic_upload_total, QuantityFormatter.formatBytes(totalTx))
+            binding.root.findViewById<TrafficGraphView>(R.id.traffic_graph)?.addTotals(totalRx, totalTx)
         } catch (e: Throwable) {
             for (i in 0 until binding.peersLayout.childCount) {
                 val peer: TunnelDetailPeerBinding = DataBindingUtil.getBinding(binding.peersLayout.getChildAt(i))
