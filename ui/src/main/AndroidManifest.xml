@@ -69,7 +69,7 @@
             android:name=".activity.TvMainActivity"
             android:banner="@drawable/banner"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher"
+            android:icon="@drawable/ic_brand_logo"
             android:theme="@style/TvTheme">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
