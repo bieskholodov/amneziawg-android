@@ -40,7 +40,7 @@
         android:allowBackup="false"
         android:banner="@drawable/awg_vpn_logo"
         android:enableOnBackInvokedCallback="true"
-        android:icon="@drawable/ic_brand_logo"
+        android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
@@ -67,9 +67,9 @@
 
         <activity
             android:name=".activity.TvMainActivity"
-            android:banner="@drawable/banner"
+            android:banner="@drawable/awg_vpn_logo"
             android:exported="true"
-            android:icon="@drawable/ic_brand_logo"
+            android:icon="@mipmap/ic_launcher"
             android:theme="@style/TvTheme">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
