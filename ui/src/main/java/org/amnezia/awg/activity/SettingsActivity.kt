@@ -13,6 +13,9 @@ import androidx.fragment.app.commit
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
+import androidx.recyclerview.widget.RecyclerView
+import android.graphics.Color
+import android.view.View
 import org.amnezia.awg.Application
 import org.amnezia.awg.QuickTileService
 import org.amnezia.awg.R
@@ -30,6 +33,8 @@ class SettingsActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_settings)
+        window.statusBarColor = Color.rgb(6, 17, 31)
+        window.navigationBarColor = Color.rgb(6, 17, 31)
         setSupportActionBar(findViewById(R.id.toolbar))
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         if (supportFragmentManager.findFragmentById(R.id.settings_container) == null) {
@@ -48,6 +53,16 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     class SettingsFragment : PreferenceFragmentCompat() {
+        override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+            super.onViewCreated(view, savedInstanceState)
+            val list = view.findViewById<RecyclerView>(androidx.preference.R.id.recycler_view)
+            val density = resources.displayMetrics.density
+            list.setBackgroundColor(Color.rgb(6, 17, 31))
+            list.setPadding((16 * density).toInt(), (10 * density).toInt(), (16 * density).toInt(), (28 * density).toInt())
+            list.clipToPadding = false
+            list.overScrollMode = View.OVER_SCROLL_NEVER
+        }
+
         override fun onCreatePreferences(savedInstanceState: Bundle?, key: String?) {
             preferenceManager.preferenceDataStore = PreferencesPreferenceDataStore(lifecycleScope, Application.getPreferencesDataStore())
             addPreferencesFromResource(R.xml.preferences)
