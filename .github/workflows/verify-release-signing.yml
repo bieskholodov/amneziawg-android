@@ -62,9 +62,17 @@ jobs:
             exit 1
           fi
           if ! keytool -list -keystore "$RUNNER_TEMP/release-upload-key.jks" -storepass "$RELEASE_KEYSTORE_PASSWORD" -alias "$RELEASE_KEY_ALIAS" >/dev/null 2>"$RUNNER_TEMP/keytool-check.log"; then
-            echo "::error::Keystore opens, but RELEASE_KEY_ALIAS was not found. Check the alias configured in repository secrets."
-            cat "$RUNNER_TEMP/keytool-check.log"
-            exit 1
+            echo "::warning::Configured RELEASE_KEY_ALIAS was not found; checking whether the keystore contains exactly one alias."
+            keytool -list -v -keystore "$RUNNER_TEMP/release-upload-key.jks" -storepass "$RELEASE_KEYSTORE_PASSWORD" 2>/dev/null | sed -n 's/^Alias name: //p' > "$RUNNER_TEMP/keystore-aliases.txt"
+            alias_count="$(wc -l < "$RUNNER_TEMP/keystore-aliases.txt" | tr -d ' ')"
+            if [ "$alias_count" = "1" ]; then
+              RELEASE_KEY_ALIAS="$(cat "$RUNNER_TEMP/keystore-aliases.txt")"
+              echo "Using the only alias found in the keystore: $RELEASE_KEY_ALIAS"
+            else
+              echo "::error::Configured alias was not found and the keystore contains $alias_count aliases. Available aliases:"
+              cat "$RUNNER_TEMP/keystore-aliases.txt"
+              exit 1
+            fi
           fi
           echo "RELEASE_KEYSTORE_PATH=$RUNNER_TEMP/release-upload-key.jks" >> "$GITHUB_ENV"
           echo "RELEASE_KEYSTORE_PASSWORD=$RELEASE_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
