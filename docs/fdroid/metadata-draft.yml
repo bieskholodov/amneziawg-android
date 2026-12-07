@@ -1,0 +1,42 @@
+# DRAFT ONLY — copy to fdroiddata/metadata/bies.dyndns.idknet.com.yml
+# This recipe has NOT been validated by fdroidserver or an F-Droid build server.
+# Before submitting, create a proper version tag and test the build in fdroiddata CI.
+
+Categories:
+  - Internet
+License: Apache-2.0
+AuthorName: VPN Amnezia-WG
+WebSite: https://github.com/bieskholodov/amneziawg-android
+SourceCode: https://github.com/bieskholodov/amneziawg-android
+IssueTracker: https://github.com/bieskholodov/amneziawg-android/issues
+Summary: AmneziaWG VPN client with QR, file and manual profile import
+Description: |
+  VPN Amnezia-WG is an independently maintained Android VPN client
+  based on the open-source AmneziaWG Android project.
+
+  It supports importing VPN profiles from configuration files and QR codes,
+  managing tunnels, and IPv4/IPv6 routing according to the imported profile
+  and server configuration.
+
+  Always-on VPN and Android lockdown must be configured in Android settings.
+  VPN connectivity and leak protection depend on the device, configuration,
+  and server; test your setup before relying on it.
+.
+
+RepoType: git
+Repo: https://github.com/bieskholodov/amneziawg-android.git
+Submodules: true
+
+Builds:
+  - versionName: 3.1.4
+    versionCode: 13
+    # PROVISIONAL: replace with a proper release tag after creating it.
+    commit: 787e29c21b666d15f05bd68d2a9b290383f667b0
+    subdir: .
+    gradle:
+      - ui
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 3.1.4
+CurrentVersionCode: 13
