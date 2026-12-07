@@ -10,7 +10,8 @@
 - Android `VpnService` integration.
 - Android Always-on VPN and **Block connections without VPN** support through system VPN settings, where supported by the device.
 - QR-code import and tunnel status, inherited from upstream.
-- Automated debug APK builds with GitHub Actions.
+- Automatic reconnection attempt for active tunnels after network changes and device unlock, to recover from stalled traffic after Android Doze (device-specific behavior still requires testing).
+- Automated debug and signed test-release APK builds with GitHub Actions.
 
 ## Download an APK
 
@@ -41,6 +42,10 @@ ui/build/outputs/apk/debug/ui-debug.apk
 ```
 
 For a release build, run `./gradlew assembleRelease`. Distribution-quality release signing requires a private signing key; never commit keystores or passwords to the repository.
+
+## Connection recovery after sleep
+
+The app listens for network changes and device unlock events. When the phone is unlocked and a network is available, it attempts to reconnect active tunnels to help recover from cases where Android still shows the VPN as connected but traffic has stalled after sleep/Doze. This is a recovery attempt, not a guarantee: behavior depends on Android version, device power-management policies, VPN backend, and server availability. Please test on your device.
 
 ## IPv4, IPv6, and Kill Switch
 
