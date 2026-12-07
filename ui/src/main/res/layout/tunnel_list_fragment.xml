@@ -1,60 +1,4 @@
-<?xml vers
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginTop="9dp"
-                        android:background="#24415B" />
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:layout_marginTop="8dp">
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="IPv4 · EXTERNAL"
-                                android:textColor="#65E6D1"
-                                android:textStyle="bold"
-                                android:textSize="10sp" />
-                            <TextView
-                                                            android:id="@+id/dashboard_public_ipv4"
-                                                            android:layout_width="match_parent"
-                                                            android:layout_height="wrap_content"
-                                                            android:text="Проверка…"
-                                                            android:textSize="13sp"
-                                                            android:textIsSelectable="true" />
-                        </LinearLayout>
-                        <View
-                            android:layout_width="1dp"
-                            android:layout_height="match_parent"
-                            android:layout_marginHorizontal="10dp"
-                            android:background="#24415B" />
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="IPv6 · EXTERNAL"
-                                android:textColor="#FF7CB5"
-                                android:textStyle="bold"
-                                android:textSize="10sp" />
-                            <TextView
-                                                            android:id="@+id/dashboard_public_ipv6"
-                                                            android:layout_width="match_parent"
-                                                            android:layout_height="wrap_content"
-                                                            android:text="Проверка…"
-                                                            android:textSize="13sp"
-                                                            android:textIsSelectable="true" />
-                        </LinearLayout>
-                    </LinearLayout>ion="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
@@ -277,6 +221,62 @@
                         android:text="Нет активного VPN-подключения"
                         android:textColor="#9BA5A5"
                         android:textSize="12sp" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="9dp"
+                        android:background="#24415B" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="8dp">
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="IPv4 · EXTERNAL"
+                                android:textColor="#65E6D1"
+                                android:textStyle="bold"
+                                android:textSize="10sp" />
+                            <TextView
+                                android:id="@+id/dashboard_public_ipv4"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Проверка…"
+                                android:textSize="13sp"
+                                android:textIsSelectable="true" />
+                        </LinearLayout>
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginHorizontal="10dp"
+                            android:background="#24415B" />
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="IPv6 · EXTERNAL"
+                                android:textColor="#FF7CB5"
+                                android:textStyle="bold"
+                                android:textSize="10sp" />
+                            <TextView
+                                android:id="@+id/dashboard_public_ipv6"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Проверка…"
+                                android:textSize="13sp"
+                                android:textIsSelectable="true" />
+                        </LinearLayout>
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
