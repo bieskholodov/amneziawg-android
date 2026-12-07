@@ -4,14 +4,17 @@
  */
 package org.amnezia.awg
 
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.os.Build
 import android.os.StrictMode
 import android.os.StrictMode.ThreadPolicy
 import android.os.StrictMode.VmPolicy
 import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.content.ContextCompat
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
@@ -50,6 +53,22 @@ class Application : android.app.Application() {
     private lateinit var toolsInstaller: ToolsInstaller
     private lateinit var tunnelManager: TunnelManager
     private lateinit var networkState: NetworkState
+    private var userPresentReceiverRegistered = false
+
+    // Some devices keep the VPN marked as connected after Doze, while its traffic is stalled.
+    // A network callback alone does not fire when the same Wi-Fi/mobile network remains active.
+    private val userPresentReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent?) {
+            if (intent?.action != Intent.ACTION_USER_PRESENT) return
+            if (!::networkState.isInitialized || !networkState.isConnected()) {
+                Log.d(TAG, "Unlock detected, but no validated network is available")
+                return
+            }
+            val networkType = networkState.getCurrentNetworkType()
+            Log.i(TAG, "Device unlocked; refreshing active VPN tunnel on $networkType")
+            onNetworkChange(networkType, networkType)
+        }
+    }
 
     override fun attachBaseContext(context: Context) {
         super.attachBaseContext(context)
@@ -118,6 +137,15 @@ class Application : android.app.Application() {
             onNetworkChange(oldType, newType)
         }
 
+        // Retry a stalled tunnel after unlock, even if Android reports no network change.
+        ContextCompat.registerReceiver(
+            this,
+            userPresentReceiver,
+            IntentFilter(Intent.ACTION_USER_PRESENT),
+            ContextCompat.RECEIVER_EXPORTED
+        )
+        userPresentReceiverRegistered = true
+
         coroutineScope.launch(Dispatchers.IO) {
             try {
                 backend = determineBackend()
@@ -136,6 +164,10 @@ class Application : android.app.Application() {
 
     override fun onTerminate() {
         networkState.unbindNetworkListener()
+        if (userPresentReceiverRegistered) {
+            unregisterReceiver(userPresentReceiver)
+            userPresentReceiverRegistered = false
+        }
         coroutineScope.cancel()
         super.onTerminate()
     }
