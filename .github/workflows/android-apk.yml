@@ -35,10 +35,24 @@ jobs:
         with:
           packages: platform-tools
 
-      - name: Build APK
+      - name: Build APK (retry transient repository failures)
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon --stacktrace assembleDebug
+          for attempt in 1 2 3 4; do
+            echo "Debug build attempt $attempt of 4"
+            if ./gradlew --no-daemon --stacktrace assembleDebug; then
+              exit 0
+            else
+              status=$?
+              if [ "$attempt" -eq 4 ]; then
+                echo "Debug build failed after 4 attempts."
+                exit "$status"
+              fi
+              delay=$((attempt * 20))
+              echo "Build failed (exit $status); retrying in ${delay}s in case a dependency repository is rate-limiting requests."
+              sleep "$delay"
+            fi
+          done
 
       - name: Verify APK exists
         run: test -s ui/build/outputs/apk/debug/ui-debug.apk
