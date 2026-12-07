@@ -19,7 +19,8 @@ android {
     }
     namespace = pkg
     defaultConfig {
-        applicationId = pkg
+        // Keep the source namespace stable; allow a distinct Play Store application ID.
+        applicationId = providers.gradleProperty("amneziawgApplicationId").orElse(pkg).get()
         targetSdk = 36
         versionCode = providers.gradleProperty("amneziawgVersionCode").get().toInt()
         versionName = providers.gradleProperty("amneziawgVersionName").get()
@@ -29,6 +30,17 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
         isCoreLibraryDesugaringEnabled = true
+    }
+    signingConfigs {
+        create("googleplay") {
+            val keystorePath = System.getenv("PLAY_KEYSTORE_PATH")
+            if (!keystorePath.isNullOrBlank()) {
+                storeFile = file(keystorePath)
+            }
+            storePassword = System.getenv("PLAY_KEYSTORE_PASSWORD")
+            keyAlias = System.getenv("PLAY_KEY_ALIAS")
+            keyPassword = System.getenv("PLAY_KEY_PASSWORD")
+        }
     }
     buildTypes {
         release {
@@ -49,6 +61,7 @@ android {
         }
         create("googleplay") {
             initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("googleplay")
             matchingFallbacks += "release"
         }
     }
