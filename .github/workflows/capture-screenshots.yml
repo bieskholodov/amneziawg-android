@@ -17,12 +17,13 @@ permissions:
 
 concurrency:
   group: catalog-screenshots
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   capture:
     name: Capture real app screenshots on Android emulator
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout branch
         uses: actions/checkout@v4
@@ -54,6 +55,8 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_2
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          emulator-boot-timeout: 600
           disable-animations: true
           script: |
             set -eu
@@ -68,7 +71,19 @@ jobs:
             cp /tmp/catalog-screen.png fastlane/metadata/android/en-US/images/phoneScreenshots/1-home.png
             cp /tmp/catalog-screen.png fastlane/metadata/android/ru-RU/images/phoneScreenshots/1-home.png
 
+      - name: Upload captured screenshots for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vpn-amnezia-wg-catalog-screenshots
+          path: |
+            fastlane/metadata/android/en-US/images/phoneScreenshots/1-home.png
+            fastlane/metadata/android/ru-RU/images/phoneScreenshots/1-home.png
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Commit screenshots if changed
+        if: success()
         run: |
           set -eu
           git config user.name "github-actions[bot]"
