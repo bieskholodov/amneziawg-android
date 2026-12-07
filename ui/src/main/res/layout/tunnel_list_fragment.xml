@@ -201,9 +201,9 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
+                android:layout_marginBottom="9dp"
                 app:cardCornerRadius="14dp"
-                app:cardBackgroundColor="?attr/colorSurfaceContainer"
+                app:cardBackgroundColor="#0D1424"
                 app:strokeColor="#303638"
                 app:strokeWidth="1dp">
 
@@ -211,18 +211,40 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="12dp">
-                    <TextView
-                        android:layout_width="wrap_content"
+                    android:paddingHorizontal="11dp"
+                    android:paddingTop="9dp"
+                    android:paddingBottom="8dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Трафик в реальном времени"
-                        android:textStyle="bold"
-                        android:textSize="14sp" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Трафик · LIVE"
+                            android:textStyle="bold"
+                            android:textSize="13sp" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="● ВХОДЯЩИЙ"
+                            android:textColor="#65E6D1"
+                            android:textSize="9sp" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="9dp"
+                            android:text="● ИСХОДЯЩИЙ"
+                            android:textColor="#FF668A"
+                            android:textSize="9sp" />
+                    </LinearLayout>
                     <org.amnezia.awg.widget.TrafficGraphView
                         android:id="@+id/dashboard_traffic_graph"
                         android:layout_width="match_parent"
-                        android:layout_height="92dp"
-                        android:layout_marginTop="8dp" />
+                        android:layout_height="70dp"
+                        android:layout_marginTop="4dp" />
                     <TextView
                         android:id="@+id/dashboard_connection_status"
                         android:layout_width="match_parent"
