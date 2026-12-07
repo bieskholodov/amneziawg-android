@@ -100,13 +100,24 @@ jobs:
             "$APKANALYZER" manifest version-name "$APK"
           fi
 
-      - name: Upload verified signed APK
+      - name: Prepare installable APK and checksum
+        run: |
+          set -eu
+          mkdir -p dist
+          cp ui/build/outputs/apk/release/ui-release.apk dist/VPN-Amnezia-WG.apk
+          cd dist
+          sha256sum VPN-Amnezia-WG.apk > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Upload installable signed APK
         uses: actions/upload-artifact@v4
         with:
-          name: vpn-amnezia-wg-signed-apk-test
-          path: ui/build/outputs/apk/release/ui-release.apk
+          name: vpn-amnezia-wg-installable-apk
+          path: |
+            dist/VPN-Amnezia-WG.apk
+            dist/SHA256SUMS.txt
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
 
       - name: Remove temporary signing key
         if: always()
