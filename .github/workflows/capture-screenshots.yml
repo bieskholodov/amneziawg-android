@@ -1,18 +1,14 @@
-name: Capture catalog screenshots
+name: Validate catalog screenshot
 
 on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-
-concurrency:
-  group: catalog-screenshots
-  cancel-in-progress: true
+  contents: read
 
 jobs:
-  capture:
-    name: Validate catalog screenshots supplied from the real app
+  validate:
+    name: Validate the real VPN Amnezia-WG screenshot
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -20,26 +16,23 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: prepare/fdroid-distribution
-          token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Check for the user-provided real app screenshots
+      - name: Check Russian catalog screenshot
         shell: bash
         run: |
           set -euo pipefail
-          for locale in en-US ru-RU; do
-            file="fastlane/metadata/android/$locale/images/phoneScreenshots/1-home.png"
-            if [[ ! -s "$file" ]]; then
-              echo "::error::Missing $file. Use the real screenshot supplied by the app owner; do not substitute an emulator screenshot."
-              exit 1
-            fi
-            file "$file"
-          done
+          file="fastlane/metadata/android/ru-RU/images/phoneScreenshots/1-home.jpg"
+          if [[ ! -s "$file" ]]; then
+            echo "::error::Missing $file. Add the screenshot from the actual VPN Amnezia-WG app; no emulator placeholder will be used."
+            exit 1
+          fi
+          file "$file"
 
-      - name: Upload screenshots for review
+      - name: Upload screenshot for review
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: vpn-amnezia-wg-catalog-screenshots
-          path: fastlane/metadata/android/*/images/phoneScreenshots/1-home.png
-          if-no-files-found: error
+          name: vpn-amnezia-wg-real-app-screenshot
+          path: fastlane/metadata/android/ru-RU/images/phoneScreenshots/1-home.jpg
+          if-no-files-found: ignore
           retention-days: 14
