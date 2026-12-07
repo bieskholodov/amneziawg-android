@@ -42,27 +42,31 @@ jobs:
 
       - name: Validate signing secrets
         env:
-          RELEASE_KEYSTORE_BASE64: ${{ secrets.PLAY_KEYSTORE_BASE64 }}
-          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.PLAY_KEYSTORE_PASSWORD }}
-          RELEASE_KEY_ALIAS: ${{ secrets.PLAY_KEY_ALIAS }}
-          RELEASE_KEY_PASSWORD: ${{ secrets.PLAY_KEY_PASSWORD }}
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
         run: |
           set -eu
           test -n "$RELEASE_KEYSTORE_BASE64" || { echo "Missing RELEASE_KEYSTORE_BASE64"; exit 1; }
           test -n "$RELEASE_KEYSTORE_PASSWORD" || { echo "Missing RELEASE_KEYSTORE_PASSWORD"; exit 1; }
-          test -n "$RELEASE_KEY_ALIAS" || { echo "Missing RELEASE_KEY_ALIAS"; exit 1; }
+          # The alias can be auto-detected from the keystore when the secret is unset.
           test -n "$RELEASE_KEY_PASSWORD" || { echo "Missing RELEASE_KEY_PASSWORD"; exit 1; }
 
       - name: Prepare signing key
         env:
-          RELEASE_KEYSTORE_BASE64: ${{ secrets.PLAY_KEYSTORE_BASE64 }}
-          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.PLAY_KEYSTORE_PASSWORD }}
-          RELEASE_KEY_ALIAS: ${{ secrets.PLAY_KEY_ALIAS }}
-          RELEASE_KEY_PASSWORD: ${{ secrets.PLAY_KEY_PASSWORD }}
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
         run: |
           set -eu
           echo "$RELEASE_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release-upload-key.jks"
           test -s "$RUNNER_TEMP/release-upload-key.jks"
+          if [ -z "$RELEASE_KEY_ALIAS" ]; then
+            RELEASE_KEY_ALIAS="$(keytool -list -keystore "$RUNNER_TEMP/release-upload-key.jks" -storepass "$RELEASE_KEYSTORE_PASSWORD" 2>/dev/null | awk -F, '/PrivateKeyEntry|keyEntry/ {gsub(/^ +| +$/, "", $1); print $1; exit}')"
+          fi
+          test -n "$RELEASE_KEY_ALIAS" || { echo "Could not detect a signing key alias"; exit 1; }
           echo "RELEASE_KEYSTORE_PATH=$RUNNER_TEMP/release-upload-key.jks" >> "$GITHUB_ENV"
           echo "RELEASE_KEYSTORE_PASSWORD=$RELEASE_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
           echo "RELEASE_KEY_ALIAS=$RELEASE_KEY_ALIAS" >> "$GITHUB_ENV"
