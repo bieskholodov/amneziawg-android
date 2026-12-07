@@ -1,0 +1,1 @@
+Initial distribution preparation for VPN Amnezia-WG. Package ID separated from upstream; release signing and catalog assets still need verification.
