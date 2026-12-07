@@ -1,4 +1,60 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml vers
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="9dp"
+                        android:background="#24415B" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="8dp">
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="IPv4 · EXTERNAL"
+                                android:textColor="#65E6D1"
+                                android:textStyle="bold"
+                                android:textSize="10sp" />
+                            <TextView
+                                                            android:id="@+id/dashboard_public_ipv4"
+                                                            android:layout_width="match_parent"
+                                                            android:layout_height="wrap_content"
+                                                            android:text="Проверка…"
+                                                            android:textSize="13sp"
+                                                            android:textIsSelectable="true" />
+                        </LinearLayout>
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginHorizontal="10dp"
+                            android:background="#24415B" />
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="IPv6 · EXTERNAL"
+                                android:textColor="#FF7CB5"
+                                android:textStyle="bold"
+                                android:textSize="10sp" />
+                            <TextView
+                                                            android:id="@+id/dashboard_public_ipv6"
+                                                            android:layout_width="match_parent"
+                                                            android:layout_height="wrap_content"
+                                                            android:text="Проверка…"
+                                                            android:textSize="13sp"
+                                                            android:textIsSelectable="true" />
+                        </LinearLayout>
+                    </LinearLayout>ion="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
@@ -30,7 +86,7 @@
         android:id="@+id/main_container"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="?attr/colorSurface"
+        android:background="#06111F"
         android:clipChildren="false">
 
         <androidx.core.widget.NestedScrollView
@@ -87,56 +143,15 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/dashboard_connection_box"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
-                app:cardCornerRadius="14dp"
-                app:cardBackgroundColor="?attr/colorSurface"
-                app:strokeColor="#303638"
-                app:strokeWidth="1dp">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="14dp"
-                    android:paddingVertical="9dp">
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="VPN-подключение"
-                            android:textStyle="bold"
-                            android:textSize="14sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@{headerTunnel == null ? @string/dashboard_select_tunnel : headerTunnel.name}"
-                            android:textColor="#9BA5A5"
-                            android:textSize="12sp"
-                            tools:text="Мой VPN" />
-                    </LinearLayout>
-
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"
                 app:cardCornerRadius="14dp"
-                app:cardBackgroundColor="?attr/colorSurface"
-                app:strokeColor="#303638"
+                app:cardBackgroundColor="#0A192B"
+                app:strokeColor="#17415A"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -176,7 +191,7 @@
                         android:layout_width="1dp"
                         android:layout_height="match_parent"
                         android:layout_marginHorizontal="12dp"
-                        android:background="#303638" />
+                        android:background="#24415B" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -212,8 +227,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="9dp"
                 app:cardCornerRadius="14dp"
-                app:cardBackgroundColor="#0D1424"
-                app:strokeColor="#303638"
+                app:cardBackgroundColor="#07182B"
+                app:strokeColor="#17607B"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -262,93 +277,6 @@
                         android:text="Нет активного VPN-подключения"
                         android:textColor="#9BA5A5"
                         android:textSize="12sp" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                app:cardCornerRadius="14dp"
-                app:cardBackgroundColor="?attr/colorSurface"
-                app:strokeColor="#303638"
-                app:strokeWidth="1dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="12dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Внешний IP-адрес"
-                        android:textStyle="bold"
-                        android:textSize="14sp" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="3dp"
-                        android:text="Адрес выхода в интернет; при активном VPN обычно показывает адрес VPN-сервера"
-                        android:textColor="#9BA5A5"
-                        android:textSize="11sp" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:layout_marginTop="10dp">
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="IPv4"
-                                android:textColor="#70C7B1"
-                                android:textStyle="bold"
-                                android:textSize="12sp" />
-                            <TextView
-                                android:id="@+id/dashboard_public_ipv4"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="Проверка…"
-                                android:textSize="14sp"
-                                android:textIsSelectable="true" />
-                        </LinearLayout>
-
-                        <View
-                            android:layout_width="1dp"
-                            android:layout_height="match_parent"
-                            android:layout_marginHorizontal="12dp"
-                            android:background="#303638" />
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="IPv6"
-                                android:textColor="#E65B5B"
-                                android:textStyle="bold"
-                                android:textSize="12sp" />
-                            <TextView
-                                android:id="@+id/dashboard_public_ipv6"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="Проверка…"
-                                android:textSize="14sp"
-                                android:textIsSelectable="true" />
-                        </LinearLayout>
-                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
