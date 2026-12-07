@@ -1,0 +1,40 @@
+name: Validate catalog screenshot
+
+on:
+  push:
+    branches: [prepare/fdroid-distribution]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate the real VPN Amnezia-WG screenshot
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout pull request source
+        uses: actions/checkout@v4
+
+      - name: Check Russian catalog screenshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          file="fastlane/metadata/android/ru-RU/images/phoneScreenshots/1-home.jpg"
+          if [[ ! -s "$file" ]]; then
+            echo "::error::Missing $file. Add the screenshot from the actual VPN Amnezia-WG app; no emulator placeholder will be used."
+            exit 1
+          fi
+          file "$file"
+
+      - name: Upload screenshot for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vpn-amnezia-wg-real-app-screenshot
+          path: fastlane/metadata/android/ru-RU/images/phoneScreenshots/1-home.jpg
+          if-no-files-found: ignore
+          retention-days: 14

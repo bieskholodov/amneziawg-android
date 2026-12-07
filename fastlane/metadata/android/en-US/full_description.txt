@@ -1,0 +1,12 @@
+VPN Amnezia-WG is an Android VPN client based on the open-source AmneziaWG project.
+
+Features:
+- Connect using the AmneziaWG tunnel implementation.
+- Import VPN profiles from configuration files or QR codes.
+- Create and manage VPN tunnels.
+- Support IPv4 and IPv6 routing according to the profile and server configuration.
+- Use Android system VPN options, including Always-on VPN and lockdown where supported.
+
+This is an independently maintained fork of AmneziaWG Android. The original project is available at https://github.com/amnezia-vpn/amneziawg-android. This fork retains applicable upstream notices and licensing.
+
+VPN connectivity depends on a valid configuration, server availability, and Android device behavior. Always-on VPN and blocking connections without VPN must be enabled separately in Android settings if desired.
