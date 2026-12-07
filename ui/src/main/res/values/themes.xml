@@ -1,6 +1,6 @@
 <resources>
 
-    <!-- Brand theme: graphite surfaces with red Amnezia accent, dark on every device. -->
+    <!-- AWG VPN cosmic theme: deep navy surfaces, cyan primary, magenta secondary. -->
     <style name="AmneziaWgTheme" parent="Theme.Material3.Dark">
         <item name="colorPrimary">@color/md_theme_dark_primary</item>
         <item name="colorOnPrimary">@color/md_theme_dark_onPrimary</item>
