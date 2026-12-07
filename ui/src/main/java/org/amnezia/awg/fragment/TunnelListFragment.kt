@@ -184,7 +184,11 @@ class TunnelListFragment : BaseFragment() {
                     val txRate = if (totalTx >= lastTx) totalTx - lastTx else 0L
                     currentBinding.dashboardDownloadSpeed.text = "↓ " + QuantityFormatter.formatBytes(rxRate) + "/с"
                     currentBinding.dashboardUploadSpeed.text = "↑ " + QuantityFormatter.formatBytes(txRate) + "/с"
-                    currentBinding.dashboardTrafficGraph.addTotals(totalRx, totalTx)
+                    if (activeNames.isEmpty()) {
+                        currentBinding.dashboardTrafficGraph.clearTraffic()
+                    } else {
+                        currentBinding.dashboardTrafficGraph.addTotals(totalRx, totalTx)
+                    }
                     val now = android.os.SystemClock.elapsedRealtime()
                     if (lastIpCheck == 0L || now - lastIpCheck >= 30_000L) {
                         lastIpCheck = now
