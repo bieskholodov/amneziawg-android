@@ -59,6 +59,14 @@ class TrafficGraphView @JvmOverloads constructor(
         .51f,.66f, .60f,.12f, .68f,.43f, .76f,.78f, .84f,.24f, .93f,.57f
     )
 
+    fun clearTraffic() {
+        download.clear()
+        upload.clear()
+        previousRx = null
+        previousTx = null
+        invalidate()
+    }
+
     fun addTotals(rxBytes: Long, txBytes: Long) {
         val oldRx = previousRx
         val oldTx = previousTx
@@ -120,7 +128,7 @@ class TrafficGraphView @JvmOverloads constructor(
         if (samples.size < 2) return
         val peak = max(1f, samples.maxOrNull() ?: 0f)
         val points = samples.mapIndexed { index, value ->
-            val x = left + plotWidth * index / (maxSamples - 1).toFloat()
+            val x = left + plotWidth * index / max(1, samples.size - 1).toFloat()
             val y = top + plotHeight - (value / peak) * plotHeight * .88f - plotHeight * .04f
             Pair(x, y)
         }
