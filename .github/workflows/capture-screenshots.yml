@@ -1,6 +1,10 @@
 name: Validate catalog screenshot
 
 on:
+  push:
+    branches: [prepare/fdroid-distribution]
+  pull_request:
+    branches: [master]
   workflow_dispatch:
 
 permissions:
@@ -12,10 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Checkout branch
+      - name: Checkout pull request source
         uses: actions/checkout@v4
-        with:
-          ref: prepare/fdroid-distribution
 
       - name: Check Russian catalog screenshot
         shell: bash
